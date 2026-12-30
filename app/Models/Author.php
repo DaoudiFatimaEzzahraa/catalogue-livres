@@ -3,7 +3,7 @@
 namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-
+use Illuminate\Database\Eloquent\Relations\HasMany;
 class Author extends Model
 {
     use HasFactory;
@@ -17,4 +17,10 @@ class Author extends Model
         'name',
         'biography',
     ];
+
+    // Relation : un auteur possède plusieurs livres
+    public function books(): HasMany
+    {
+        return $this->hasMany(Book::class);
+    }
 }
